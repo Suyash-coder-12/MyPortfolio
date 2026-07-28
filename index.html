@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suyash Rathod | Executive Architect</title>
+    <!-- Premium Fonts: Inter for UI, Space Grotesk for Headings -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-page: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --text-main: #0F172A;
+            --text-muted: #64748B;
+            --accent: #4F46E5; /* Electric Indigo */
+            --accent-glow: rgba(79, 70, 229, 0.2);
+            --border: rgba(15, 23, 42, 0.05);
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 20px 40px -5px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 30px 60px -10px rgba(79, 70, 229, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { 
+            background-color: var(--bg-page); color: var(--text-main); 
+            font-family: 'Inter', sans-serif; line-height: 1.6; 
+            -webkit-font-smoothing: antialiased; overflow-x: hidden;
+        }
+
+        /* Abstract Premium Background */
+        .ambient-mesh {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: 
+                radial-gradient(circle at 15% 50%, rgba(79, 70, 229, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(79, 70, 229, 0.04) 0%, transparent 50%);
+            z-index: -1; pointer-events: none;
+        }
+
+        /* Apple-Style Floating Nav Pill */
+        .nav-wrapper { position: fixed; top: 2rem; width: 100%; display: flex; justify-content: center; z-index: 1000; padding: 0 1rem; }
+        .nav-pill {
+            display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+            background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            padding: 0.8rem 1.5rem; border-radius: 100px; border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm); width: 100%; max-width: 900px; transition: all 0.3s ease;
+        }
+        .nav-brand { font-family: 'Space Grotesk', sans-serif; font-weight: 900; font-size: 1.2rem; letter-spacing: -0.5px; }
+        .nav-brand span { color: var(--accent); }
+        .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--text-main); }
+        
+        .btn-download {
+            background: var(--text-main); color: white !important; padding: 0.6rem 1.2rem; border-radius: 100px;
+            font-size: 0.85rem; font-weight: 600; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex; align-items: center; gap: 8px; text-decoration: none;
+        }
+        .btn-download:hover { background: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+
+        /* Mobile Hamburger */
+        .menu-btn { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; }
+        .menu-btn span { width: 24px; height: 2px; background: var(--text-main); transition: 0.3s; }
+
+        /* Global Section Layout */
+        .section-wrapper { padding: 8rem 5% 4rem; max-width: 1200px; margin: 0 auto; }
+        .section-tag { font-family: 'JetBrains Mono', monospace; color: var(--accent); font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1rem; display: block; }
+        .section-heading { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; letter-spacing: -1px; margin-bottom: 3rem; line-height: 1.1; }
+
+        /* Hero Section (Ultra Premium) */
+        .hero { min-height: 100vh; display: flex; align-items: center; justify-content: space-between; padding-top: 6rem; }
+        .hero-text { flex: 1.2; padding-right: 4rem; }
+        .hero-title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(3.5rem, 6.5vw, 6rem); font-weight: 900; line-height: 1; letter-spacing: -2.5px; margin-bottom: 1.5rem; }
+        .hero-title .highlight { color: var(--accent); display: inline-block; position: relative; }
+        .hero-title .highlight::after { content: ''; position: absolute; bottom: 8px; left: 0; width: 100%; height: 8px; background: var(--accent-glow); z-index: -1; }
+        .hero-desc { font-size: 1.2rem; color: var(--text-muted); max-width: 500px; margin-bottom: 2.5rem; font-weight: 400; }
+        
+        /* Premium Image Card */
+        .hero-visual { flex: 0.8; display: flex; justify-content: flex-end; perspective: 1000px; }
+        .img-card { width: 100%; max-width: 420px; aspect-ratio: 4/5; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-lg); transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); border: 8px solid white; transform: rotateY(-5deg) rotateX(5deg); }
+        .img-card img { width: 100%; height: 100%; object-fit: cover; }
+        .img-card:hover { transform: rotateY(0deg) rotateX(0deg) translateY(-10px); box-shadow: var(--shadow-hover); }
+
+        /* Modern Stats Row */
+        .stats-row { display: flex; gap: 3rem; margin-top: 3rem; padding-top: 3rem; border-top: 1px solid var(--border); }
+        .stat-item h4 { font-family: 'Space Grotesk', sans-serif; font-size: 2.5rem; font-weight: 900; color: var(--text-main); line-height: 1; }
+        .stat-item p { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; margin-top: 0.5rem; letter-spacing: 1px; }
+
+        /* Bento Grid: Arsenal */
+        .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5rem; }
+        .bento-item { background: var(--bg-card); border-radius: 24px; padding: 2.5rem; border: 1px solid var(--border); box-shadow: var(--shadow-sm); transition: all 0.4s ease; }
+        .bento-item:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); border-color: rgba(79, 70, 229, 0.2); }
+        
+        .bento-item.large { grid-column: span 12; }
+        .bento-item.half { grid-column: span 6; }
+        
+        .bento-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 900; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 10px; }
+        .skill-pill-container { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+        .skill-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; background: var(--bg-page); color: var(--text-main); padding: 0.5rem 1rem; border-radius: 100px; font-weight: 600; border: 1px solid var(--border); }
+        .skill-pill.highlight { background: var(--text-main); color: white; border-color: var(--text-main); }
+
+        /* Dedicated Certifications Section (With PDF Support) */
+        .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+        .cert-card { background: var(--bg-card); padding: 1.8rem; border-radius: 20px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); display: flex; align-items: flex-start; gap: 1.2rem; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); cursor: default; }
+        .cert-card:hover { transform: translateY(-5px) scale(1.02); border-color: rgba(79, 70, 229, 0.3); box-shadow: var(--shadow-hover); }
+        
+        /* Updated layout for photo + pdf link */
+        .cert-card-v2 { background: var(--bg-card); border-radius: 20px; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; transition: all 0.4s ease; }
+        .cert-card-v2:hover { transform: translateY(-5px) scale(1.02); box-shadow: var(--shadow-hover); border-color: var(--accent); }
+        .cert-img-wrapper { width: 100%; height: 160px; background: var(--bg-page); border-bottom: 1px solid var(--border); overflow: hidden; }
+        .cert-img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .cert-card-v2:hover .cert-img-wrapper img { transform: scale(1.08); }
+        .cert-body { padding: 1.5rem; display: flex; flex-direction: column; flex: 1; }
+        .cert-body h4 { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; color: var(--text-main); margin-bottom: 0.3rem; font-weight: 800; line-height: 1.3; }
+        .cert-body p { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 1rem; }
+        
+        .pdf-link { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 700; color: var(--accent); text-decoration: none; display: flex; align-items: center; gap: 5px; margin-top: auto; }
+        .pdf-link:hover { text-decoration: underline; }
+
+        /* Experience Timeline */
+        .exp-list { display: flex; flex-direction: column; gap: 2rem; }
+        .exp-card { background: var(--bg-card); border-radius: 24px; padding: 2.5rem; border: 1px solid var(--border); box-shadow: var(--shadow-sm); transition: all 0.3s ease; }
+        .exp-card:hover { box-shadow: var(--shadow-hover); transform: translateX(10px); border-left: 4px solid var(--accent); }
+        .exp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+        .exp-role { font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem; font-weight: 900; color: var(--text-main); }
+        .exp-company { color: var(--accent); font-weight: 600; font-size: 1rem; }
+        .exp-date { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--text-muted); background: var(--bg-page); padding: 0.3rem 0.8rem; border-radius: 100px; }
+        .exp-desc { color: var(--text-muted); font-size: 1rem; margin-bottom: 1.5rem; }
+
+        /* Projects Grid */
+        .prj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; }
+        .prj-card { background: var(--bg-card); border-radius: 24px; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; transition: all 0.4s ease; cursor: pointer; }
+        .prj-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-hover); }
+        .prj-img { height: 220px; width: 100%; background: var(--bg-page); overflow: hidden; }
+        .prj-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+        .prj-card:hover .prj-img img { transform: scale(1.08); }
+        .prj-body { padding: 2rem; flex: 1; display: flex; flex-direction: column; }
+        .prj-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem; font-weight: 900; margin-bottom: 0.5rem; }
+        .prj-desc { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; flex: 1; }
+        .prj-link { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 700; color: var(--text-main); text-decoration: none; display: flex; align-items: center; gap: 5px; }
+        .prj-card:hover .prj-link { color: var(--accent); }
+
+        /* Secure Contact Terminal */
+        .terminal-box { background: var(--text-main); color: white; border-radius: 32px; padding: 4rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; box-shadow: 0 30px 60px rgba(15, 23, 42, 0.15); overflow: hidden; position: relative; }
+        .terminal-box::after { content: ''; position: absolute; top: -50%; right: -20%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(79,70,229,0.4) 0%, transparent 70%); }
+        .term-header h2 { font-family: 'Space Grotesk', sans-serif; font-size: 3rem; font-weight: 900; line-height: 1; margin-bottom: 1rem; }
+        .term-header p { color: #94A3B8; font-size: 1.1rem; max-width: 400px; }
+        .term-form { display: flex; flex-direction: column; gap: 1rem; position: relative; z-index: 2; }
+        .term-form input, .term-form textarea { width: 100%; padding: 1.2rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; color: white; font-family: 'Inter', sans-serif; transition: all 0.3s; }
+        .term-form input:focus, .term-form textarea:focus { outline: none; border-color: var(--accent); background: rgba(255,255,255,0.1); }
+        .term-btn { background: white; color: var(--text-main); font-family: 'Space Grotesk', sans-serif; font-weight: 900; font-size: 1rem; padding: 1.2rem; border: none; border-radius: 12px; cursor: pointer; transition: all 0.3s; }
+        .term-btn:hover { background: var(--accent); color: white; transform: translateY(-3px); }
+
+        .footer { padding: 4rem 5%; text-align: center; color: var(--text-muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 5rem; }
+
+        /* CSS ANIMATIONS */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+
+        @keyframes shake {
+            0% { transform: translateX(0); } 25% { transform: translateX(-8px); } 50% { transform: translateX(8px); } 75% { transform: translateX(-8px); } 100% { transform: translateX(0); }
+        }
+        .shake-animation { animation: shake 0.4s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 1024px) {
+            .bento-item.large, .bento-item.half { grid-column: span 12; }
+        }
+        @media (max-width: 768px) {
+            .nav-pill { padding: 0.8rem; }
+            .nav-links { display: none; position: absolute; top: 120%; left: 0; width: 100%; background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); flex-direction: column; padding: 1.5rem; border-radius: 20px; box-shadow: var(--shadow-lg); border: 1px solid var(--border); }
+            .nav-links.active { display: flex; }
+            .menu-btn { display: flex; }
+            
+            .hero { flex-direction: column; text-align: center; padding-top: 8rem; }
+            .hero-text { padding-right: 0; display: flex; flex-direction: column; align-items: center; }
+            .hero-visual { margin-top: 4rem; width: 100%; }
+            .stats-row { justify-content: center; flex-wrap: wrap; text-align: center; }
+            
+            .exp-header { flex-direction: column; gap: 0.5rem; }
+            .terminal-box { grid-template-columns: 1fr; padding: 2.5rem; text-align: center; }
+            .term-header p { margin: 0 auto; }
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-mesh"></div>
+
+    <div class="nav-wrapper">
+        <nav class="nav-pill">
+            <div class="nav-brand">SUYASH<span>RATHOD</span></div>
+            <div class="nav-links" id="nav-links">
+                <a href="#arsenal">Arsenal</a>
+                <a href="#certifications">Credentials</a>
+                <a href="#experience">Experience</a>
+                <a href="#projects">Deployments</a>
+                <a href="#notes">Notes</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <a href="./Suyash_Rathod_CV.pdf" download="Suyash_Rathod_CV.pdf" class="btn-download">
+                CV <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            </a>
+            <button class="menu-btn" id="menu-btn">
+                <span></span><span></span>
+            </button>
+        </nav>
+    </div>
+
+    <section class="section-wrapper hero">
+        <div class="hero-text reveal active">
+            <span class="section-tag">Founder & Full-Stack Architect</span>
+            <h1 class="hero-title">SUYASH<br><span class="highlight">RATHOD</span></h1>
+            
+            <div class="stats-row">
+                <div class="stat-item">
+                    <h4>Founder</h4>
+                    <p>BeatsVibe Tech</p>
+                </div>
+                <div class="stat-item">
+                    <h4>8</h4>
+                    <p>Verified Certs</p>
+                </div>
+                <div class="stat-item">
+                    <h4>10+</h4>
+                    <p>Systems Deployed</p>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual reveal active delay-2">
+            <div class="img-card">
+                <!-- Replace with your actual portrait photo -->
+                <img src="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\image.jpg" alt="Suyash Rathod">
+            </div>
+        </div>
+    </section>
+
+    <section id="arsenal" class="section-wrapper">
+        <span class="section-tag">Capabilities</span>
+        <h2 class="section-heading reveal">Technical Arsenal</h2>
+        
+        <div class="bento-grid">
+            <div class="bento-item large reveal">
+                <h3 class="bento-title">Core Systems & Full-Stack Logic</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Rooted in Electrical Engineering at TGPCET, my approach treats software like circuitry: zero redundancy, maximum efficiency.</p>
+                <div class="skill-pill-container">
+                    <span class="skill-pill highlight">Go (Golang)</span>
+                    <span class="skill-pill highlight">Node.js</span>
+                    <span class="skill-pill highlight">Docker</span>
+                    <span class="skill-pill">Python Scripts</span>
+                    <span class="skill-pill">Kubernetes</span>
+                    <span class="skill-pill">Vanilla JS / React</span>
+                    <span class="skill-pill">Firebase</span>
+                    <span class="skill-pill">Linux Admin</span>
+                </div>
+            </div>
+
+            <div class="bento-item half reveal delay-1" style="background: var(--text-main); color: white;">
+                <h3 class="bento-title" style="color: white;">AI & Data Intelligence</h3>
+                <p style="color: #94A3B8; margin-bottom: 1rem;">Engineering solutions at the intersection of Big Data and Artificial Intelligence.</p>
+                <div class="skill-pill-container">
+                    <span class="skill-pill" style="background: rgba(255,255,255,0.1); color: white; border:none;">LLM Integrations</span>
+                    <span class="skill-pill" style="background: rgba(255,255,255,0.1); color: white; border:none;">Apache Spark</span>
+                    <span class="skill-pill" style="background: rgba(255,255,255,0.1); color: white; border:none;">Predictive Modeling</span>
+                </div>
+            </div>
+
+            <div class="bento-item half reveal delay-2">
+                <h3 class="bento-title">Security & IoT Protocols</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Implementing Ethical Hacking methodologies and IoT network security from the ground up.</p>
+                <div class="skill-pill-container">
+                    <span class="skill-pill">Penetration Testing</span>
+                    <span class="skill-pill">IoT Telemetry</span>
+                    <span class="skill-pill">Forensic Analysis</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VERIFIED CREDENTIALS: Image + PDF Link Format -->
+    <section id="certifications" class="section-wrapper">
+        <span class="section-tag">Milestones</span>
+        <h2 class="section-heading reveal">Verified Credentials</h2>
+        
+        <div class="cert-grid">
+            
+            <!-- Certificate 1 -->
+            <div class="cert-card-v2 reveal">
+                <div class="cert-img-wrapper">
+                    <!-- Yahan certificate ka image/screenshot daalein -->
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="AI For Educators Certificate">
+                </div>
+                <div class="cert-body">
+                    <h4>AI for Educators</h4>
+                    <p>NASSCOM</p>
+                    <!-- Yahan actual PDF ka naam daalein -->
+                    <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\certificate_5192acd2-1a98-42cd-b14a-b0ef22b688d4.pdf" target="_blank" class="pdf-link">View PDF Document ➔</a>
+                </div>
+            </div>
+
+            <!-- Certificate 2 -->
+            <div class="cert-card-v2 reveal delay-1">
+                <div class="cert-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="IoT Security Analyst">
+                </div>
+                <div class="cert-body">
+                    <h4>IoT Security Analyst</h4>
+                    <p>IT-ITeS SSC NASSCOM</p>
+                    <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\certificate_4312dede-af39-46d7-a055-2bc5047aba3a.pdf" target="_blank" class="pdf-link">View PDF Document ➔</a>
+                </div>
+            </div>
+
+            <!-- Certificate 3 -->
+            <div class="cert-card-v2 reveal delay-2">
+                <div class="cert-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1563206767-5b18f218e8de?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="IT Forensic Analyst">
+                </div>
+                <div class="cert-body">
+                    <h4>IT Forensic Analyst</h4>
+                    <p>IT-ITeS SSC NASSCOM</p>
+                    <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\certificate_662b69f7-1478-4015-bcb9-57667c7f1eaf.pdf" target="_blank" class="pdf-link">View PDF Document ➔</a>
+                </div>
+            </div>
+
+            <!-- Certificate 4 -->
+            <div class="cert-card-v2 reveal delay-3">
+                <div class="cert-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Network Security Engineer">
+                </div>
+                <div class="cert-body">
+                    <h4>Network Security Engineer</h4>
+                    <p>IT-ITeS SSC NASSCOM</p>
+                    <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\certificate_aea0e014-9bff-40e4-b2d2-1013f11aa122.pdf" target="_blank" class="pdf-link">View PDF Document ➔</a>
+                </div>
+            </div>
+
+            <!-- Certificate 5 -->
+            <div class="cert-card-v2 reveal">
+                <div class="cert-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="AI DevOps Analyst">
+                </div>
+                <div class="cert-body">
+                    <h4>AI DevOps Analyst</h4>
+                    <p>IT-ITeS SSC NASSCOM</p>
+                    <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\certificate_6d136b29-9b3a-4b26-9d76-b05369cb648c.pdf" target="_blank" class="pdf-link">View PDF Document ➔</a>
+                </div>
+            </div>
+
+            <!-- Certificate 6 -->
+            <div class="cert-card-v2 reveal delay-1">
+                <div class="cert-img-wrapper">
+                    <img src="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\CyberSecurtiy.png" alt="CyberSecurity">
+                </div>
+                <div class="cert-body">
+                    <h4>CyberSecurity</h4>
+                    <p>Tech Mahindra Foundation</p>
+                    <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\certificate_9390e20a-9cac-48f7-9fb4-35eddca4aeae.pdf" target="_blank" class="pdf-link">View PDF Document ➔</a>
+                </div>
+            </div>
+
+            <!-- Certificate 7 -->
+            <div class="cert-card-v2 reveal delay-2">
+                <div class="cert-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="AI to be Aware">
+                </div>
+                <div class="cert-body">
+                    <h4>AI to be Aware</h4>
+                    <p>HCL Technologies</p>
+                    <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\certificate_a246c1f3-b894-400e-a0ff-97931bf85e3c.pdf" target="_blank" class="pdf-link">View PDF Document ➔</a>
+                </div>
+            </div>
+
+            <!-- Certificate 8 -->
+            <div class="cert-card-v2 reveal delay-3">
+                <div class="cert-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="IoT-Network Specialist">
+                </div>
+                <div class="cert-body">
+                    <h4>IoT-Network Specialist</h4>
+                    <p>Reliance Foundation</p>
+                    <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\certificate_034ff754-a0c2-40fe-9fc8-d0ec2000588d.pdf" target="_blank" class="pdf-link">View PDF Document ➔</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section-wrapper">
+        <span class="section-tag">Trajectory</span>
+        <h2 class="section-heading reveal">Professional Experience</h2>
+        
+        <div class="exp-list">
+            <div class="exp-card reveal">
+                <div class="exp-header">
+                    <div>
+                        <h3 class="exp-role">Junior DevOps Developer</h3>
+                        <p class="exp-company">Government of Maharashtra</p>
+                    </div>
+                    <span class="exp-date">Current</span>
+                </div>
+                <p class="exp-desc">Architecting dynamic CI/CD deployment pipelines, successfully reducing state-level application deployment times by 40%. Maintained strict data integrity protocols and uptime consistency across massive bare-metal server infrastructures.</p>
+                <div class="skill-pill-container">
+                    <span class="skill-pill">CI/CD</span><span class="skill-pill">Docker</span><span class="skill-pill">Linux</span>
+                </div>
+            </div>
+
+            <div class="exp-card reveal delay-1">
+                <div class="exp-header">
+                    <div>
+                        <h3 class="exp-role">Founder & Exec. Director</h3>
+                        <p class="exp-company">BeatsVibe Technologies</p>
+                    </div>
+                    <span class="exp-date">Current</span>
+                </div>
+                <p class="exp-desc">Spearheaded full-stack development of flagship SaaS products. Designed modular page structures, relational databases, and secure authentication for corporate admin portals while leading cross-functional agile teams.</p>
+                <div class="skill-pill-container">
+                    <span class="skill-pill">Node.js</span><span class="skill-pill">SaaS Architecture</span>
+                </div>
+            </div>
+
+            <div class="exp-card reveal delay-2">
+                <div class="exp-header">
+                    <div>
+                        <h3 class="exp-role">Legal Intern (Privacy & Compliance)</h3>
+                        <p class="exp-company">Airbnb</p>
+                    </div>
+                    <span class="exp-date">Previous</span>
+                </div>
+                <p class="exp-desc">Audited complex technical architectures for strict GDPR compliance and data privacy risks. Bridged the critical gap between legal policy requirements and backend database structuring for international deployments.</p>
+                <div class="skill-pill-container">
+                    <span class="skill-pill">GDPR</span><span class="skill-pill">Data Auditing</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Projects Grid -->
+    <section id="projects" class="section-wrapper">
+        <span class="section-tag">Deployments</span>
+        <h2 class="section-heading reveal">Flagship Architecture</h2>
+        
+        <div class="prj-grid">
+            <div class="prj-card reveal">
+                <div class="prj-img"><img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="NeuroNova"></div>
+                <div class="prj-body">
+                    <div class="skill-pill-container" style="margin-bottom: 1rem;"><span class="skill-pill">Python</span><span class="skill-pill">AI Core</span></div>
+                    <h3 class="prj-title">NeuroNova AI Core</h3>
+                    <p class="prj-desc">Engineered an advanced personal voice assistant featuring custom wake-word architecture and deep OS integrations via Java UI mapping.</p>
+                    <a href="#" class="prj-link">View Documentation →</a>
+                </div>
+            </div>
+            
+            <div class="prj-card reveal delay-1">
+                <div class="prj-img"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="HireHub"></div>
+                <div class="prj-body">
+                    <div class="skill-pill-container" style="margin-bottom: 1rem;"><span class="skill-pill">Vanilla JS</span><span class="skill-pill">Firebase</span></div>
+                    <h3 class="prj-title">HireHub Recruitment</h3>
+                    <p class="prj-desc">Architected a high-speed SPA for recruitment processing, configuring advanced real-time NoSQL database rules for secure syncing.</p>
+                    <a href="#" class="prj-link">View Live System →</a>
+                </div>
+            </div>
+
+            <div class="prj-card reveal delay-2">
+                <div class="prj-img"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Local IP Mapper"></div>
+                <div class="prj-body">
+                    <div class="skill-pill-container" style="margin-bottom: 1rem;"><span class="skill-pill">Golang</span><span class="skill-pill">Networking</span></div>
+                    <h3 class="prj-title">Local IP Mapper</h3>
+                    <p class="prj-desc">Developed a bare-metal network scanning utility engineered in Go, bridging low-level CLI telemetry to a web-based dashboard.</p>
+                    <a href="#" class="prj-link">View Source Code →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECURED NOTES SECTION -->
+    <section id="notes" class="section-wrapper">
+        <span class="section-tag">Resources</span>
+        <h2 class="section-heading reveal">Engineering Notes</h2>
+        
+        <div class="bento-item large reveal" id="notes-container" style="position: relative; overflow: hidden;">
+            
+            <!-- Locked State -->
+            <div id="locked-state" style="text-align: center; padding: 3rem 1rem;">
+                <div style="font-size: 3.5rem; margin-bottom: 1rem; color: var(--accent);">🔒</div>
+                <h3 class="bento-title" style="justify-content: center;">Restricted Area</h3>
+                <p style="color: var(--text-muted); margin-bottom: 2rem; max-width: 400px; margin-left: auto; margin-right: auto;">Enter the master password to unlock exclusive engineering notes and PDF resources.</p>
+                
+                <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+                    <input type="password" id="notes-password" placeholder="Enter Password" style="padding: 0.8rem 1.2rem; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-page); color: var(--text-main); font-family: 'Inter', sans-serif; outline: none; width: 100%; max-width: 250px; font-size: 1rem;">
+                    <button id="unlock-btn" class="btn-download" style="border: none; cursor: pointer; border-radius: 12px;">Unlock <span style="font-size:1.1rem; margin-left: 5px;">🔓</span></button>
+                </div>
+                <p id="password-error" style="color: #EF4444; font-size: 0.85rem; margin-top: 1rem; font-weight: 600; opacity: 0; transition: opacity 0.3s;">Incorrect Password. Access Denied.</p>
+            </div>
+
+            <!-- Unlocked State (Hidden by default) -->
+            <div id="unlocked-state" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem;">
+                    <h3 class="bento-title" style="margin: 0;">Unlocked Resources</h3>
+                    <span class="skill-pill highlight" style="background: #10B981; border-color: #10B981;">Access Granted ✓</span>
+                </div>
+                
+                <!-- Displayed Notes (These can also link to PDFs) -->
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>75 DSA INterview Questions</h4>
+                            <p>Notes</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\75 DSA Interview Questions.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div>
+                    
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>140+ Basic to Advanced Python Programs</h4>
+                            <p>Notes</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\140+ basic to advanced Python programs.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>Algorithms Notes</h4>
+                            <p>Notes</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\AlgorithmsNotesForProfessionals.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>Android Notes</h4>
+                            <p>Notes</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\AndroidNotesForProfessionals.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>Angular 2 Notes</h4>
+                            <p>Notes</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\Angular2NotesForProfessionals.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>Angular JS Notes</h4>
+                            <p>Notes</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\AngularJSNotesForProfessionals.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>Bash Notes</h4>
+                            <p>Notes</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\BashNotesForProfessionals (1).pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>C Notes</h4>
+                            <p>Notes</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\CNotesForProfessionals.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>C++ Notes</h4>
+                            <p>Notes</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\CPlusPlusNotesForProfessionals.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>C-Sharp Notes</h4>
+                            <p>Notes</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\CSharpNotesForProfessionals.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>CSS Notes</h4>
+                            <p>Notes</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\CSSNotesForProfessionals.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>DevOps Notes</h4>
+                            <p>Notes</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\DevOps Notes.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>DOTNETFramework Notes</h4>
+                            <p>Notes</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\DotNETFrameworkNotesForProfessionals.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>EntityFramework Notes</h4>
+                            <p>Notes</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\EntityFrameworkNotesForProfessionals.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>Excel VBA Notes</h4>
+                            <p>Notes</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\ExcelVBANotesForProfessionals.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>Github IMP Commands</h4>
+                            <p>IMP Commands</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\Github IMP Commands.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>Git Notes</h4>
+                            <p>Notes</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\GitNotesForProfessionals.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>Haskell Notess</h4>
+                            <p>Notes</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\HaskellNotesForProfessionals.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>Hibernate Notes</h4>
+                            <p>Notes</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\HibernateNotesForProfessionals.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>HTML5Canvas Notes</h4>
+                            <p>Notes</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\HTML5CanvasNotesForProfessionals.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>HTML5 Notes</h4>
+                            <p>Notes</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\HTML5NotesForProfessionals.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>Java Notes</h4>
+                            <p>Notes</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\JavaNotesForProfessionals.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>JAVASCRIPT NOTES</h4>
+                            <p>Notes 1</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\JAVASCRIPT NOTES.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>JavaScript Notes</h4>
+                            <p>Notes 2</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\JavaScript Notes🔥.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>JavaScript Notes For Professionals</h4>
+                            <p>Notes 3</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\JavaScriptNotesForProfessionals.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>jQuery Notes</h4>
+                            <p>Notes</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\jQueryNotesForProfessionals.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>Kotlin Notes</h4>
+                            <p>Notes</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\KotlinNotesForProfessionals.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>LaTeX Notes</h4>
+                            <p>Notes</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\LaTeXNotesForProfessionals.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>Linux Notes</h4>
+                            <p>Notes</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\LinuxNotesForProfessionals.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>DSA Notes</h4>
+                            <p>Notes</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\Love Babbar DSA Supreme Notes.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>MATLAB Notes</h4>
+                            <p>Notes</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\MATLABNotesForProfessionals.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>Microsoft SQL Server Notes</h4>
+                            <p>Notes</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\MicrosoftSQLServerNotesForProfessionals.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>Mongo DB Notes</h4>
+                            <p>Notes</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\MongoDBNotesForProfessionals.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>Operating System Notes</h4>
+                            <p>handwritten Notes</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\Operating System Handwritten Notes.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>PHP Handwritten Notes</h4>
+                            <p>Handwritten Notes</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\PHP Handwritten Notes.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>Python Handwritten Notes</h4>
+                            <p>Handwritten Notes</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\Python Handwritten Notes.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>SQL Introduction</h4>
+                            <p>Intro</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\SQL Introduction.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>TCS NQT PYQ's</h4>
+                            <p>PYQ's</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\Tcs Nqt 2026 PYQ.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>TCS-NQT Complete Aptitude</h4>
+                            <p>Aptitude</p>
+                            <a href="C:\Users\BeatsVibe\Downloads\Projects\portfolio\assets\TCS-NQT Complete Aptitude.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div> 
+
+                    <div class="cert-card">
+                        <div class="cert-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">📄</div>
+                        <div class="cert-info" style="width: 100%;">
+                            <h4>Cybersecurity Protocols</h4>
+                            <p>Reference Material</p>
+                            <a href="cybersecurity-protocols.pdf" target="_blank" class="prj-link" style="margin-top: 1rem; color: var(--accent);">Download PDF →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secure Terminal (Contact) -->
+    <section id="contact" class="section-wrapper">
+        <div class="terminal-box reveal">
+            <div class="term-header">
+                <h2>Initialize<br>Connection.</h2>
+                <p>Have a complex architecture bottleneck or a full-stack project in mind? Ping my terminal directly.</p>
+            </div>
+            <form class="term-form" onsubmit="event.preventDefault(); alert('Transmission Sent Successfully.');">
+                <input type="text" placeholder="Client Name / ID" required>
+                <input type="email" placeholder="Return Address (Email)" required>
+                <textarea rows="4" placeholder="Define System Requirements..." required></textarea>
+                <button type="submit" class="term-btn">Execute Transmission</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 Suyash Rathod. Architected with precision. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Navbar Mobile Logic
+        const menuBtn = document.getElementById('menu-btn');
+        const navLinks = document.getElementById('nav-links');
+        
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Intersection Observer for Animations
+        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach((el) => {
+            observer.observe(el);
+        });
+
+        // PASSWORD PROTECTION LOGIC FOR NOTES SECTION
+        const unlockBtn = document.getElementById('unlock-btn');
+        const passInput = document.getElementById('notes-password');
+        const lockedState = document.getElementById('locked-state');
+        const unlockedState = document.getElementById('unlocked-state');
+        const passError = document.getElementById('password-error');
+
+        unlockBtn.addEventListener('click', attemptUnlock);
+        
+        passInput.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                attemptUnlock();
+            }
+        });
+
+        function attemptUnlock() {
+            if(passInput.value === 'BeatsVibe@2026') {
+                lockedState.style.display = 'none';
+                unlockedState.style.display = 'block';
+                unlockedState.style.animation = "fadeIn 0.5s ease"; 
+                passInput.value = ''; 
+            } else {
+                passError.style.opacity = '1';
+                passInput.classList.add('shake-animation');
+                
+                setTimeout(() => {
+                    passInput.classList.remove('shake-animation');
+                }, 400);
+            }
+        }
+    </script>
+</body>
+</html>
