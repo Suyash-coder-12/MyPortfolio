@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
   <img src="https://media.giphy.com/media/hvRJCLFzcasr14yMyz/giphy.gif" width="28">
   <h1>Hi, I'm Suyash Rathod!</h1>
   
@@ -16,7 +16,7 @@ I'm a passionate developer focused on building sleek, modern, and high-performan
 - 🔭 I’m currently working on cutting-edge **Web Apps and AI models**
 - 🌱 I’m currently learning **Advanced System Design**
 - 💬 Ask me about **Python, React, Node.js, and Machine Learning**
-- 📫 How to reach me: [LinkedIn](https://linkedin.com) | [Portfolio](#)
+- 📫 How to reach me: [LinkedIn](https://linkedin.com) | [Portfolio](https://suyash-coder-12.github.io/MyPortfolio)
 
 ---
 
@@ -42,17 +42,17 @@ I'm a passionate developer focused on building sleek, modern, and high-performan
 
 ### 📊 GitHub Activity & Stats
 
-> **Note:** Replace `YOUR_GITHUB_USERNAME` in the markdown source with your actual GitHub username to see your real stats!
+
 
 <div align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=YOUR_GITHUB_USERNAME&show_icons=true&theme=default&hide_border=true&bg_color=f4f6fa&title_color=3b82f6&icon_color=3b82f6&text_color=0f172a" alt="Suyash's GitHub stats" height="192px"/>
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=YOUR_GITHUB_USERNAME&layout=compact&theme=default&hide_border=true&bg_color=f4f6fa&title_color=3b82f6&text_color=0f172a" alt="Top Langs" height="192px"/>
+  <img src="https://github-readme-stats.vercel.app/api?username=Suyash-coder-12&show_icons=true&theme=default&hide_border=true&bg_color=f4f6fa&title_color=3b82f6&icon_color=3b82f6&text_color=0f172a" alt="Suyash's GitHub stats" height="192px"/>
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Suyash-coder-12&layout=compact&theme=default&hide_border=true&bg_color=f4f6fa&title_color=3b82f6&text_color=0f172a" alt="Top Langs" height="192px"/>
 </div>
 
 <br>
 
 <div align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=YOUR_GITHUB_USERNAME&theme=default&hide_border=true&background=f4f6fa&ring=3b82f6&fire=3b82f6&currStreakLabel=0f172a" alt="GitHub Streak" />
+  <img src="https://github-readme-streak-stats.herokuapp.com/?user=Suyash-coder-12&theme=default&hide_border=true&background=f4f6fa&ring=3b82f6&fire=3b82f6&currStreakLabel=0f172a" alt="GitHub Streak" />
 </div>
 
 ---
