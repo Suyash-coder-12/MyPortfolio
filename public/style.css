@@ -146,3 +146,13 @@ dialog::backdrop{background:#17191185;backdrop-filter:blur(4px)}
 .motion-toggle[aria-pressed=true] .play-glyph{display:block}
 @media (pointer:coarse){.mouse-cue{display:none}.touch-cue{display:inline}.motion-toggle{min-height:40px;width:40px}}
 @media(max-width:740px){.portrait-viewer{height:clamp(340px,88vw,460px)}.portrait-dock{bottom:5px}.portrait-frame{bottom:50px}.portrait-halo{width:min(79%,355px);top:45%}}
+
+#notes { scroll-margin-top: 6rem; }
+#notes-form label { display: block; font-weight: 600; margin: 1rem 0 .45rem; }
+.notes-controls { display: flex; flex-wrap: wrap; gap: .55rem; }
+.notes-controls input { min-width: 0; max-width: 100%; padding: .7rem; border: 1px solid var(--line); border-radius: 6px; font: inherit; background: white; color: inherit; }
+.notes-controls input:focus-visible { outline: 2px solid #ac3c17; outline-offset: 2px; }
+#notes-feedback:empty { display: none; }
+#notes-feedback { margin-block: .8rem; }
+#notes-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .3rem 1.5rem; padding: 0; list-style: none; margin: 1rem 0 0; }
+#notes-list a { display: block; padding: .55rem 0; text-decoration: underline; text-underline-offset: .18em; }
